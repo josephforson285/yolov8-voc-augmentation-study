@@ -37,6 +37,31 @@ Images with none of the five classes were removed, leaving 3,948 for training an
 
 Most validation objects are large: 78.8% large, 18.3% medium and 2.8% small, using COCO size thresholds at 640×640.
 
+## Results
+
+Validation set, 1,020 images and 1,517 objects:
+
+| Metric | Model A (augmented) | Model B | Difference |
+|---|---:|---:|---:|
+| mAP@50 | **0.8010** | 0.7582 | +0.0428 |
+| mAP@50:95 | **0.6087** | 0.5560 | +0.0527 |
+| Precision | **0.8149** | 0.7743 | +0.0406 |
+| Recall | **0.7211** | 0.6862 | +0.0349 |
+
+Values vary slightly in the third or fourth decimal place between the notebook, report and slides because evaluation was run on more than one machine.
+
+Model A, AP@50 by class:
+
+| cat | dog | horse | car | bird |
+|---:|---:|---:|---:|---:|
+| 0.869 | 0.816 | 0.810 | 0.796 | 0.713 |
+
+Having more training examples did not guarantee a better score: car has the most objects but ranks fourth.
+
+| Confusion matrix (Model A) | Precision–recall (Model A) |
+|---|---|
+| ![Confusion matrix](figures/confusion_matrix.png) | ![Precision-recall curve](figures/pr_curve.png) |
+
 ## Authors
 
 Group 10: Peter Kayode, Kenny Lalatiana, Joseph Forson and Patrick John.
