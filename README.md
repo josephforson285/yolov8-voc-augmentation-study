@@ -1,5 +1,7 @@
 # Does augmentation matter? YOLOv8 on Pascal VOC 2012
 
+A **computer vision** project on **object detection**: finding each object in an image, drawing a box around it and naming its class.
+
 Two YOLOv8m object detectors trained on the same five classes of Pascal VOC 2012 (cat, horse, car, dog, bird), one with data augmentation and one without, to measure what augmentation contributes.
 
 **Result:** turning on mosaic, colour jitter and horizontal flip raised mAP@50 from 0.758 to 0.801 and mAP@50:95 from 0.556 to 0.609 after 20 epochs.
@@ -9,6 +11,8 @@ Two YOLOv8m object detectors trained on the same five classes of Pascal VOC 2012
 | ![Car detections](figures/pred_car.png) | ![Dog detection](figures/pred_dog.png) | ![Cat detection](figures/pred_cat.png) | ![Bird detection](figures/pred_bird.jpg) |
 
 Group project for *Introduction to Neural Networks* at AIMS Rwanda, March 2026. Read the [report](docs/report.pdf) (3 pages), the [slides](docs/presentation.pdf) or the [notebook](notebooks/yolov8_voc_augmentation.ipynb).
+
+**Computer vision topics covered:** image dataset preparation, transfer learning from COCO weights, image augmentation, and detection metrics (mAP, precision–recall curves, confusion matrix).
 
 ## Experiment
 
