@@ -69,6 +69,36 @@ Having more training examples did not guarantee a better score: car has the most
 - **Model C has no results.** Section I of the notebook defines a YOLOv8 variant without the small-object head, following Rasheed and Zarkoosh, but contains no training output. Statements about its speed and accuracy are expectations, not measurements.
 - **One run per model.** With a single training run each, the differences have no error bars.
 
+## Running the notebook
+
+A CUDA GPU is needed for training; the original runs used a Tesla T4 on Google Colab.
+
+```bash
+git clone https://github.com/josephforson285/yolov8-voc-augmentation-study.git
+cd yolov8-voc-augmentation-study
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+mkdir -p notebooks/content
+jupyter notebook notebooks/yolov8_voc_augmentation.ipynb
+```
+
+Before running:
+
+1. Export Pascal VOC 2012 from [Roboflow Public Datasets](https://public.roboflow.com/object-detection/pascal-voc-2012) in YOLOv8 format and replace `YOUR_ROBOFLOW_DOWNLOAD_URL` in section B with your download link.
+2. Check the paths. The notebook was moved between Colab and local machines, so it mixes `content/...` and `/content/...`. The evaluation cells expect weights in `content/runs/detect/`, while Ultralytics may save them elsewhere.
+
+The dataset and trained weights are not included. The notebook keeps its saved outputs, so you can read it without running it.
+
+## Repository
+
+```
+├── notebooks/yolov8_voc_augmentation.ipynb   data preparation, training, evaluation
+├── docs/report.pdf                           written report
+├── docs/presentation.pdf                     slides
+├── figures/                                  images used in this README
+└── requirements.txt
+```
+
 ## Authors
 
 Group 10: Peter Kayode, Kenny Lalatiana, Joseph Forson and Patrick John.
