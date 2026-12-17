@@ -1,0 +1,13 @@
+# data, weights and training runs
+data/
+content/
+runs/
+*.pt
+*.zip
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+.env

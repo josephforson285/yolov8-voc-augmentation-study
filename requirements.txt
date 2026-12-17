@@ -1,0 +1,8 @@
+ultralytics==8.4.31
+numpy
+pandas
+matplotlib
+pyyaml
+requests
+tqdm
+jupyter
