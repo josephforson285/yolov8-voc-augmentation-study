@@ -62,6 +62,13 @@ Having more training examples did not guarantee a better score: car has the most
 |---|---|
 | ![Confusion matrix](figures/confusion_matrix.png) | ![Precision-recall curve](figures/pr_curve.png) |
 
+## Known issues
+
+- **The results by object size are not valid.** The notebook, report and slides show F1 near zero for every size, including large objects, which contradicts the 0.80 mAP. The cause is a coordinate mismatch in `eval_by_size`: ground-truth boxes are scaled to 640×640, while `box.xywh` returns predictions in original image pixels (typically 500×375), so the boxes do not line up. Using `box.xywhn` multiplied by `IMG_SIZE` puts both in the same space. This has not been re-run, so ignore the size table and the conclusions drawn from it. The overall and per-class results come from Ultralytics' own validator and are not affected.
+- **The report's class table has the wrong total and percentages.** The object counts are right; the table above has the corrected figures.
+- **Model C has no results.** Section I of the notebook defines a YOLOv8 variant without the small-object head, following Rasheed and Zarkoosh, but contains no training output. Statements about its speed and accuracy are expectations, not measurements.
+- **One run per model.** With a single training run each, the differences have no error bars.
+
 ## Authors
 
 Group 10: Peter Kayode, Kenny Lalatiana, Joseph Forson and Patrick John.
